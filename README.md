@@ -20,7 +20,7 @@ Open [http://localhost:3000](http://localhost:3000). The Bangla-first interface,
 
 1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey).
 2. Copy `.env.example` to `.env.local`. Set `GEMINI_API_KEY` on the server.
-3. Optionally set `GEMINI_MODEL`. The default is `gemini-2.5-flash`. The selected model must support PDF and image input with structured JSON output.
+3. Optionally set `GEMINI_MODEL`. The default is [`gemini-3.5-flash-lite`](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite). The selected model must support PDF and image input with structured JSON output.
 4. Restart Next.js. On the analyzer page, choose **Use for AI** on a sample, consent, then choose **Extract terms**. Check the returned values and supporting quotes against the source independently.
 
 Review [Gemini API terms](https://ai.google.dev/gemini-api/terms) and [document-processing guidance](https://ai.google.dev/gemini-api/docs/document-processing) before processing documents. For the hackathon demo, use the included synthetic files.

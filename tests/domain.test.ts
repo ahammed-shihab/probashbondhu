@@ -77,3 +77,21 @@ test('risk rules flag lower pay, extra hours, missing benefits and delayed recov
  assert.ok(findings.some(finding=>finding.key==='food'&&finding.reason==='missing'));
  assert.ok(findings.some(finding=>finding.key==='deductions'&&finding.reason==='review'));
 });
+
+test('provider sends synthetic inputs and accepts correctly structured terms',async context=>{
+ const contract=sampleContract('rahim');
+ const request=context.mock.method(globalThis,'fetch',async(_url:string,init:RequestInit)=>{
+  const payload=JSON.parse(String(init.body));
+  assert.equal(payload.contents[0].parts[1].inlineData.mimeType,'application/pdf');
+  assert.equal(payload.generationConfig.responseMimeType,'application/json');
+  return Response.json({candidates:[{content:{parts:[{text:JSON.stringify(contract)}]}}]});
+ });
+ const previous=process.env.GEMINI_API_KEY;
+ process.env.GEMINI_API_KEY='local-test-placeholder';
+ try{
+  const extracted=await gemini.extract(new TextEncoder().encode('%PDF-1.7'),'application/pdf');
+  assert.equal(extracted.salary.value,'1200');
+  assert.equal(extracted.food.value,null);
+  assert.equal(request.mock.callCount(),1);
+ }finally{if(previous===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=previous;}
+});

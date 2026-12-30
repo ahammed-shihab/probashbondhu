@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import {contractSchema,fields,keys,type Contract} from './contract';
 
-const config=z.object({GEMINI_API_KEY:z.string().trim().min(1),GEMINI_MODEL:z.string().regex(/^[a-z0-9][a-z0-9.-]{2,80}$/).default('gemini-2.5-flash')});
+const config=z.object({GEMINI_API_KEY:z.string().trim().min(1),GEMINI_MODEL:z.string().regex(/^[a-z0-9][a-z0-9.-]{2,80}$/).default('gemini-3.5-flash-lite')});
 const response=z.object({candidates:z.array(z.object({content:z.object({parts:z.array(z.object({text:z.string().optional(),thought:z.boolean().optional()}))})})).min(1)});
 const schemaField={type:'object',properties:{
  value:{type:['string','null']},quote:{type:['string','null']},page:{type:['integer','null']},
