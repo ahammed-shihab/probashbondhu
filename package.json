@@ -1,0 +1,47 @@
+{
+  "name": "probashbondhu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test --test-isolation=none tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "samples": "node --import tsx tests/generate-samples.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/hind-siliguri": "^6.0.0",
+    "@fontsource/noto-sans-arabic": "^6.0.0",
+    "@radix-ui/react-slot": "^1.5.6",
+    "@tailwindcss/postcss": "4.3.3",
+    "clsx": "2.1.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "0.475.0",
+    "motion": "^15.0.4",
+    "next": "^16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "3.7.0",
+    "tailwindcss": "4.3.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "26.4.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "tsx": "4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
